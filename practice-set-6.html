@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Set 6 — PIB Current Affairs (Q301–Q375) | ExamThings</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #146c43;
+      --primary-dark: #0f5132;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-bd: #86efac;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --bad-bd: #fca5a5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 80px;
+    }
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .nav-btn.outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .score-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 16px 12px; }
+    .hero {
+      background: linear-gradient(135deg, #0f5132, #146c43 60%, #0f766e);
+      color: #fff;
+      padding: 20px 18px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 20px; margin-bottom: 4px; }
+    .hero p { font-size: 13.5px; opacity: 0.94; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .filter-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-text { font-size: 15px; font-weight: 700; color: #0f172a; white-space: pre-line; }
+    .status-badge {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: none;
+    }
+    .status-badge.ok { display: inline-block; background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-bd); }
+    .status-badge.bad { display: inline-block; background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-bd); }
+    .opts { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #ecfdf5; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+    .exp-box {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      font-size: 13.8px;
+      color: #1e3a8a;
+      white-space: pre-line;
+    }
+    .exp-box.show { display: block; }
+    .summary-card {
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+    }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; }
+    .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .action-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .btn-primary {
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-secondary {
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="practice-set.html" class="nav-btn outline">← Practice Sets</a>
+    <div class="score-pill" id="liveScore">✅ 0 | ❌ 0 | 0/75</div>
+    <a href="index.html" class="nav-btn">Home</a>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <h1>📝 Practice Set 6 — PIB Current Affairs (Q301–Q375)</h1>
+      <p>अंतरराष्ट्रीय व्यापार, बैंकिंग व सुधार, डिजिटल पोर्टल, GST 2.0 और श्रम संहिताओं से जुड़े 75 MCQs। ऑप्शन पर टैप करें → तुरंत सही/गलत और व्याख्या देखें।</p>
+    </div>
+
+    <div class="controls" id="filterBar">
+      <button type="button" class="filter-btn active" data-filter="all">सभी (75)</button>
+      <button type="button" class="filter-btn" data-filter="correct">✅ सही (0)</button>
+      <button type="button" class="filter-btn" data-filter="wrong">❌ गलत (0)</button>
+      <button type="button" class="filter-btn" data-filter="unanswered">⏳ बाकी (75)</button>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="summary-card" id="summaryCard">
+      <h2>📊 फाइनल रिज़ल्ट &amp; रिव्यू</h2>
+      <div class="summary-stats">
+        <div class="stat-box"><div class="stat-num" style="color:#15803d" id="sCorrect">0</div><div class="stat-lbl">सही (Correct)</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#b91c1c" id="sWrong">0</div><div class="stat-lbl">गलत (Wrong)</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#0f172a" id="sLeft">75</div><div class="stat-lbl">बाकी (Left)</div></div>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn-primary" onclick="applyFilter('wrong')">❌ गलत प्रश्न रिव्यू करें</button>
+        <button type="button" class="btn-secondary" onclick="applyFilter('correct')">✅ सही प्रश्न देखें</button>
+        <button type="button" class="btn-secondary" onclick="resetQuiz()">🔄 फिर से शुरू करें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SET6_DATA = [
+      ["301", "(PIB / p. 36) TEPA के तहत 15 वर्षों में कितनी प्रत्यक्ष निवेश की योजना है?", ["100 अरब अमरीकी डालर", "150 अरब डॉलर", "20 अरब अमरीकी डालर", "50 अरब अमरीकी डालर"], 0, "EFTA के निवेश प्रतिबद्धता में दस वर्षों में 50 बिलियन डॉलर और पांच वर्षों में 50 बिलियन डॉलर शामिल हैं; पोर्टफोलियो निवेश बाहर है।"],
+      ["302", "(PIB / p. 36) TEPA के तहत निवेश प्रतिबद्धता से कौन सा प्रवाह बाहर है?", ["उत्पादन में प्रत्यक्ष निवेश", "प्रत्यक्ष विदेशी निवेश", "विदेशी पोर्टफोलियो निवेश", "दीर्घकालिक प्रत्यक्ष निवेश"], 2, "TEPA निवेश प्रतिबद्धता से 15 वर्षों में एक मिलियन प्रत्यक्ष रोजगार पैदा होने की उम्मीद है और विदेशी पोर्टफोलियो निवेश बाहर रखा गया है।"],
+      ["303", "(PIB / p. 36) MENA क्षेत्र में भारत के पहले CEPA पर किस साझेदार ने हस्ताक्षर किए?", ["संयुक्त अरब अमीरात", "ओमान", "कतर", "इजरायल"], 0, "भारत-UAE CEPA मध्य पूर्व और उत्तरी अफ्रीका (MENA) क्षेत्र में भारत का पहला ऐसा समझौता था।"],
+      ["304", "(PIB / p. 37) भारत ने ऑस्ट्रेलिया के साथ ECTA पर कब हस्ताक्षर किए?", ["अक्टूबर 2021", "जुलाई 2025", "जनवरी 2026", "अप्रैल 2022"], 3, "भारत ने अप्रैल 2022 में ऑस्ट्रेलिया के साथ ECTA पर हस्ताक्षर किए।"],
+      ["305", "(PIB / p. 37) कितने ऑस्ट्रेलियाई सेवा उप-क्षेत्रों में भारतीय आपूर्तिकर्ताओं को MFN उपचार प्राप्त हुआ?", ["135", "115", "120", "144"], 2, "ऑस्ट्रेलिया ने लगभग 135 सेवा उप-क्षेत्रों के लिए प्रतिबद्ध किया और ECTA के तहत 120 में MFN उपचार दिया।"],
+      ["306", "(PIB / p. 38) किस साझेदार ने नवंबर 2025 के कार्यकाल के बाद फरवरी 2026 में भारत के साथ अपने पहले FTA वार्ता के दौर को पूरा किया?", ["इजरायल", "मॉरीशस", "ओमान", "कनाडा"], 0, "भारत और इजरायल ने नवंबर 2025 में FTA संदर्भ शर्तों पर हस्ताक्षर किए और फरवरी 2026 में पहला दौर पूरा किया।"],
+      ["307", "(PIB / p. 38) फरवरी 2026 में अंतरिम व्यापार ढांचे में कौन सा देश भारत में शामिल हुआ?", ["संयुक्त राज्य अमेरिका", "कनाडा", "मेक्सिको", "इजरायल"], 0, "भारत और अमेरिका ने फरवरी 2026 में पारस्परिक व्यापार पर अंतरिम समझौते के लिए ढांचागत समझौता किया।"],
+      ["308", "(PIB / p. 39) दिनों में विस्तारित निर्यात ऋण की अवधि क्या थी?", ["365", "180", "270", "450"], 3, "RBI ने पात्र प्री- और पोस्ट-शिपमेंट निर्यात क्रेडिट की अवधि 450 दिनों तक बढ़ाई।"],
+      ["309", "(PIB / p. 40) लाखों रुपये में कूरियर निर्यात की मौजूदा सीमा क्या थी?", ["15", "5", "10", "25"], 2, "2026-27 के बजट में कूरियर निर्यात पर प्रति खेप 10 लाख रुपये की सीमा हटाने का प्रस्ताव है।"],
+      ["310", "(PIB / p. 40) AITIGA के तहत भारत का समकक्ष कौन सा क्षेत्रीय समूह है?", ["EFTA", "GCC", "ASEAN", "EU"], 2, "AITIGA भारत और ASEAN के बीच माल व्यापार से संबंधित है।"],
+      ["311", "(PIB / p. 40) 2030 के लिए भारत-कनाडा द्विपक्षीय व्यापार का बिलियन डॉलर का लक्ष्य क्या था?", ["150", "100", "50", "20"], 2, "भारत और कनाडा ने प्रस्तावित CEPA के तहत 2030 तक द्विपक्षीय व्यापार लगभग 50 अरब डॉलर करने का लक्ष्य रखा।"],
+      ["312", "(PIB / p. 40) AITIGA में G का पूर्ण रूप क्या है?", ["शासन", "गारंटी", "माल", "विकास"], 2, "AITIGA समीक्षा वस्तु/माल (Goods) व्यापार से संबंधित है।"],
+      ["313", "(PIB / p. 41) किस समूह ने फरवरी 2026 में भारत के साथ FTA पर हस्ताक्षर किए थे?", ["EU", "GCC", "ASEAN", "EFTA"], 1, "भारत और खाड़ी सहयोग परिषद (GCC) ने फरवरी 2026 में FTA के संदर्भ शर्तों पर हस्ताक्षर किए।"],
+      ["314", "(PIB / p. 44) RBI के व्यापारिक अपेक्षाओं के सूचकांक का तटस्थ बेंचमार्क क्या है?", ["100", "125", "75", "50"], 0, "RBI का बिजनेस एक्सपेक्टेशन इंडेक्स 100 के तटस्थ स्तर से ऊपर रहा।"],
+      ["315", "(PIB / p. 44) पंजीकरणों की संख्या में अनुमानित पूर्ण वृद्धि क्या है?", ["43,000", "55,000", "27,000", "98,000"], 0, "सक्रिय कंपनी पंजीकरण 2020-21 के 1.55 लाख से बढ़कर 2025-26 में 1.98 लाख हो गए।"],
+      ["316", "(PIB / p. 45) स्टार्टअप इंडिया के तहत स्टार्टअप को कौन सा विभाग मान्यता देता है?", ["SEBI", "RBI", "DGFT", "DPIIT"], 3, "DPIIT मान्यता पात्र स्टार्टअप को लाभ व तेजी से IPR प्रसंस्करण देती है।"],
+      ["317", "(PIB / p. 46) करोड़ों रुपये में CGTMSE क्रेडिट सीमा क्या है?", ["50", "5", "10", "20"], 2, "CGTMSE सूक्ष्म एवं लघु उद्यमों के लिए 10 करोड़ रुपये तक की गारंटीकृत ऋण सुविधा देता है।"],
+      ["318", "(PIB / p. 47) पात्र स्टार्टअप के लिए करोड़ों रुपये की संशोधित गारंटी सीमा क्या है?", ["50", "20", "25", "10"], 1, "स्टार्टअप क्रेडिट गारंटी सीमा 10 करोड़ से बढ़कर 20 करोड़ रुपये प्रति पात्र उधारकर्ता हुई।"],
+      ["319", "(PIB / p. 47) CGSE किस समूह को लक्षित करता है?", ["विदेशी पोर्टफोलियो निवेशक", "MSME निर्यातक", "शहरी आवास समाज", "बीमा मध्यस्थ"], 1, "निर्यातकों के लिए क्रेडिट गारंटी योजना (CGSE) MSME निर्यातकों को सहायता देती है।"],
+      ["320", "(PIB / p. 47) IRDAI अनुमोदन के लिए संशोधित शेयर हस्तांतरण सीमा क्या है?", ["10%", "5%", "20%", "1%"], 1, "बीमा सुधार ने शेयर हस्तांतरण के लिए IRDAI अनुमोदन सीमा 1% से बढ़ाकर 5% की।"],
+      ["321", "(PIB / p. 47) करोड़ों रुपये की आवश्यकता में कितनी कमी आई?", ["5,000", "1,000", "2,000", "4,000"], 3, "विदेशी पुनर्विक्रेताओं के लिए संशोधित शुद्ध स्वामित्व निधि आवश्यकता 5,000 करोड़ से घटकर 1,000 करोड़ रुपये हुई।"],
+      ["322", "(PIB / p. 48) RBI के समेकन से कितने मास्टर डायरेक्शन मिले?", ["183", "143", "355", "238"], 3, "RBI ने 9,000 से अधिक परिपत्रों को 238 कार्य-विशिष्ट मास्टर दिशानिर्देशों में समेकित किया।"],
+      ["323", "(PIB / p. 48) एकीकृत सीमा शुल्क प्रसंस्करण के लिए कौन सा मंच प्रस्तावित किया गया था?", ["डाटा सेंटर नेटवर्क", "कौशल भारत डिजिटल हब", "PM गतिशक्ति (PM GatiShakti)", "सीमा शुल्क एकीकृत प्रणाली"], 3, "बजट प्रस्तावों में दो वर्षों में सीमा शुल्क एकीकृत प्रणाली लागू करने का प्रावधान है।"],
+      ["324", "(PIB / p. 49) कौन सा नियामक प्रतिभूतिकृत ऋण साधनों के लिस्टिंग नियमों की देखरेख करता है?", ["DPIIT", "NABARD", "DGFT", "SEBI"], 3, "SEBI ने प्रतिभूतिकृत ऋण साधनों के जारी करने व सूचीबद्ध करने के नियम सरल बनाए।"],
+      ["325", "(PIB / p. 49) मामूली कर अपराधों के लिए किस दृष्टिकोण का प्रस्ताव रखा गया था?", ["सभी कर रिटर्न वापस लेना", "प्रकृति में भुगतान पर प्रतिबंध", "आपराधिक दंड की जगह जुर्माना", "अनिवार्य कैद"], 2, "कर सुधार प्रस्तावों में मामूली अपराधों के लिए आपराधिक दंड की जगह जुर्माना शामिल था।"],
+      ["326", "(PIB / p. 50) सीमा शुल्क अग्रिम निर्णयों के लिए क्या वैधता अवधि प्रस्तावित की गई थी?", ["3 वर्ष", "7 वर्ष", "5 वर्ष", "2 वर्ष"], 2, "सीमा शुल्क अग्रिम निर्णयों को तीन के बजाय पांच साल तक वैध रखने का प्रस्ताव था।"],
+      ["327", "(PIB / p. 50) AEO सुरक्षा मानकों से कौन सा अंतरराष्ट्रीय निकाय जुड़ा हुआ है?", ["WCO", "ILO", "WHO", "IRENA"], 0, "अधिकृत आर्थिक ऑपरेटर (AEO) विश्व सीमा शुल्क संगठन (WCO) या समकक्ष मानकों का पालन करते हैं।"],
+      ["328", "(PIB / p. 50) 2023 में जन विश्वास द्वारा कितने अधिनियमों को कवर किया गया था?", ["42", "288", "183", "67"], 0, "2023 के जन विश्वास अधिनियम ने 42 अधिनियमों के 183 प्रावधानों को अपराधमुक्त किया।"],
+      ["329", "(PIB / p. 51) पुनर्प्राप्ति परिसमापन मूल्य के कितने हिस्से के बराबर थी?", ["170%", "94%", "70%", "32%"], 0, "IBC के तहत लेनदारों ने सितंबर 2025 तक परिसमापन मूल्य का लगभग 170% प्राप्त किया।"],
+      ["330", "(PIB / p. 51) वर्ष 2025 में अपराध निरसन के लिए कितने प्रावधान प्रस्तावित किए गए थे?", ["355", "183", "67", "288"], 3, "2025 के जन विश्वास विधेयक के 355 प्रावधानों में से 288 अपराध निरसन के लिए थे।"],
+      ["331", "(PIB / p. 51) प्रतिभूति कानूनों के इस समूह से कौन सा कानून बाहर आता है?", ["प्रतिभूति अनुबंध (नियम) अधिनियम", "SEBI अधिनियम", "डिपॉजिटरी अधिनियम", "दिवालियापन और दिवालियापन संहिता"], 3, "प्रतिभूति बाजार संहिता में SCR अधिनियम, SEBI अधिनियम और डिपॉजिटरी अधिनियम आते हैं।"],
+      ["332", "(PIB / p. 52) अनुपालन आवश्यकताओं में पांच साल की कमी का सबसे अच्छा वर्णन कौन सा आंकड़ा करता है?", ["लगभग 1,000", "47,000 से अधिक", "लगभग 9,000", "लगभग 5,000"], 1, "नियामक अनुपालन कम करने की पहल ने पांच वर्षों में 47,000 से अधिक आवश्यकताएं हटाईं या सरल बनाईं।"],
+      ["333", "(PIB / p. 53) प्रस्तावित MAT छूट के लिए कौन पात्र है?", ["सभी सरकारी आपूर्तिकर्ता", "सभी सूचीबद्ध कंपनियां", "सभी घरेलू कंपनियां", "अनुमानित कराधान का उपयोग करने वाले गैर-निवासी"], 3, "बजट 2026-27 में अनुमानित कराधान चुनने वाले गैर-निवासियों के लिए MAT छूट प्रस्तावित थी।"],
+      ["334", "(PIB / p. 53) इस प्रस्ताव के तहत शेयरधारकों पर किस प्रमुख के तहत खरीद-बिक्री पर कर लगाया जाएगा?", ["घर की संपत्ति", "पूंजीगत लाभ", "कृषि आय", "वेतन"], 1, "शेयरों की पुनर्खरीद (Buybacks) पर शेयरधारकों के स्तर पर पूंजीगत लाभ के रूप में कर प्रस्तावित था।"],
+      ["335", "(PIB / p. 53) जनवरी 2026 में GST पंजीकरण का सबसे अच्छा वर्णन कौन सा आंकड़ा करता है?", ["लगभग 60 लाख", "लगभग 30 लाख", "लगभग 90 लाख", "1.6 करोड़ से अधिक"], 3, "पंजीकृत GST करदाता 2017 के ~60 लाख से बढ़कर जनवरी 2026 तक 1.6 करोड़ हुए।"],
+      ["336", "(PIB / p. 54) किस प्लेटफ़ॉर्म में कंपनियों के लिए ई-स्क्रूटनी और ई-अध्यायीकरण को एकीकृत किया गया है?", ["MCA21 V3", "GeM", "ICEGATE", "ULIP"], 0, "MCA21 संस्करण 3 कॉर्पोरेट अनुपालन के लिए ई-स्क्रूटनी और ई-अध्यायीकरण जोड़ता है।"],
+      ["337", "(PIB / p. 58) MSME पंजीकरण के लिए कौन सा पोर्टल समर्पित है?", ["UMANG", "PARIVESH", "उद्यम (Udyam)", "GeM"], 2, "उद्यम (Udyam) सूक्ष्म, लघु एवं मध्यम उद्यमों का पंजीकरण पोर्टल है।"],
+      ["338", "(PIB / p. 59) 2021-25 के लिए करोड़ों में दाखिल होने की अनुमानित संख्या क्या थी?", ["1.98", "2.16", "3.84", "7.72"], 2, "2021-25 के दौरान MCA21 पर लगभग 3.84 करोड़ फाइलिंगें की गईं।"],
+      ["339", "(PIB / p. 59) सूचना सुरक्षा प्रबंधन प्रणालियों से कौन सा मानक संबंधित है?", ["ISO 27001", "PM गतिशक्ति (PM GatiShakti)", "BRAP 2026", "LEADS 2025"], 0, "ISO 27001 सूचना सुरक्षा प्रबंधन का ढांचा प्रदान करता है।"],
+      ["340", "(PIB / p. 59) कौन से दो डेटा स्रोत उद्यम पंजीकरण का समर्थन करते हैं?", ["NSIL और ISRO", "SEBI और MPEDA", "ICMR और WHO", "CBDT और GSTN"], 3, "उद्यम पंजीकरण CBDT और GSTN के साथ एकीकृत है।"],
+      ["341", "(PIB / p. 59) SPICE+ सेवा नेटवर्क में महाराष्ट्र और कर्नाटक को कौन सा राज्य शामिल करता है?", ["गुजरात", "ओडिशा", "पश्चिम बंगाल", "बिहार"], 2, "SPICE+ महाराष्ट्र, कर्नाटक, पश्चिम बंगाल और NCT दिल्ली की सेवाओं को जोड़ता है।"],
+      ["342", "(PIB / p. 60) D-BRAP व्यवसाय सुधारों का मूल्यांकन किस प्रशासनिक स्तर पर करता है?", ["ग्राम सभा", "संघ", "जिला", "केवल राज्य"], 2, "D-BRAP व्यवसाय सुधार मूल्यांकन को जिला स्तर तक बढ़ाता है।"],
+      ["343", "(PIB / p. 61) कौन सी पहचान पत्र विशेष रूप से कंपनी के निदेशक से संबंधित है?", ["GSTIN", "TAN", "DIN", "IEC"], 2, "DIN (Director Identification Number) कंपनी के निदेशक से संबंधित है।"],
+      ["344", "(PIB / p. 61) माल की आवाजाही के लिए राज्य के कई परमिटों की जगह कौन सा इलेक्ट्रॉनिक दस्तावेज लेगा?", ["अग्रिम निर्णय", "शिपिंग चालान", "मूल प्रमाण पत्र", "ई-वे बिल"], 3, "ई-वे बिल राज्य स्तर के आवागमन परमिटों की जगह लेता है।"],
+      ["345", "(PIB / p. 63) किस प्रणाली द्वारा मूल प्रमाण पत्र जारी किए जाते हैं?", ["व्यापार कनेक्ट", "ULIP", "eCoO 2.0", "इकाई लॉकर"], 2, "eCoO 2.0 मूल के इलेक्ट्रॉनिक प्रमाणपत्रों का समर्थन करता है।"],
+      ["346", "(PIB / p. 64) किस प्लेटफॉर्म से MSME को भुगतान किए बिना व्यापारिक चालानों के आधार पर वित्त पोषित किया जाता है?", ["TReDS", "ICEGATE", "ONDC", "GSTN"], 0, "TReDS MSME को ट्रेड डिमांड पर छूट देने में सक्षम बनाता है।"],
+      ["347", "(PIB / p. 64) किस पोर्टल से भारतीय मिशनों के माध्यम से निर्यातकों और विदेशी खरीदारों के बीच संपर्क की सुविधा मिलती है?", ["ई-ग्राम स्वराज", "MCA21", "इकाई लॉकर", "व्यापार कनेक्ट (Trade Connect)"], 3, "Trade Connect भारतीय मिशनों के माध्यम से निर्यातकों को वैश्विक खरीदारों से जोड़ता है।"],
+      ["348", "(PIB / p. 64) TReDS के बजाय कौन सी सेवा ICEGATE से संबंधित है?", ["भुगतान किए बिना प्राप्तियों का वित्तपोषण", "व्यापारिक प्राप्तियां", "MSME चालानों पर छूट", "सीमा शुल्क से संबंधित IGST रिफंड का प्रसंस्करण"], 3, "ICEGATE सीमा शुल्क से संबंधित IGST रिफंड संभालता है।"],
+      ["349", "(PIB / p. 64) इस भू-स्थानिक नियोजन मंच में कितने केंद्रीय मंत्रालय भाग लेते हैं?", ["27", "57", "75", "32"], 1, "PM गतिशक्ति ने 57 केंद्रीय मंत्रालयों और सभी राज्यों/UTs को जोड़ा है।"],
+      ["350", "(PIB / p. 65) PM गतिशक्ति के तहत NPG का क्या अर्थ है?", ["राष्ट्रीय नीति समूह", "नेटवर्क नियोजन समूह", "राष्ट्रीय भुगतान गेटवे", "नई खरीद ग्रिड"], 1, "NPG यानी Network Planning Group।"],
+      ["351", "(PIB / p. 65) किस एकल-विंडो प्लेटफॉर्म में जहाज और कंटेनर फ्रेट स्टेशन गेट लेनदेन शामिल हैं?", ["ई-ग्राम स्वराज", "कौशल भारत डिजिटल हब", "PM-WANI", "राष्ट्रीय लॉजिस्टिक्स पोर्टल (मरीन)"], 3, "राष्ट्रीय लॉजिस्टिक्स पोर्टल (मरीन) समुद्री दस्तावेज व गेट ट्रैकिंग जोड़ता है।"],
+      ["352", "(PIB / p. 65) मल्टीमोडल ट्रैकिंग के लिए LDB 2.0 के साथ कौन सा प्लेटफॉर्म एकीकृत है?", ["TReDS", "ULIP", "BRAP", "GSTN"], 1, "LDB 2.0 मल्टीमोडल ट्रैकिंग के लिए ULIP से जुड़ता है।"],
+           ["353", "(PIB / p. 66) इस तिथि तक GeM ने किस ऑर्डर मूल्य मील का पत्थर पार किया था (लाख करोड़ रुपये में)?", ["12", "16", "8", "4"], 3, "12 फरवरी 2026 तक GeM पर ऑर्डर मूल्य ₹4 लाख करोड़ से अधिक हुआ।"],
+      ["354", "(PIB / pp. 66, 67) किस युग्म ने क्रमशः GeM नीलामी और बोली लगाने वालों की अनुमानित संख्या को सही ढंग से दिया है?", ["13,000 और 23,000", "23,000 और 13,000", "2,200 और 17,000", "17,000 और 13,000"], 0, "GeM ने 23,000 से अधिक बोलीदाताओं के साथ 13,000 से अधिक नीलामियां कीं।"],
+      ["355", "(PIB / p. 67) कौन सा मंच संगठनात्मक दस्तावेज प्रबंधन को लक्षित करता है?", ["UPI", "इकाई लॉकर (Entity Locker)", "GeM", "UMANG"], 1, "Entity Locker संगठनों के लिए सुरक्षित क्लाउड दस्तावेज प्रबंधन देता है।"],
+      ["356", "(PIB / p. 68) सामान्य इंटरफेस के माध्यम से डेटा का आदान-प्रदान करने वाले अनुप्रयोगों द्वारा किस क्षमता को दर्शाया जाता है?", ["भौतिक भंडारण", "टैरिफ संरक्षण", "अन्तरक्रियाशीलता", "ऋण वृद्धि"], 2, "सॉफ्टवेयर प्रणालियों के साथ काम करने की क्षमता अन्तरक्रियाशीलता (Interoperability) कहलाती है।"],
+      ["357", "(PIB / p. 69) जब इनपुट पर कर की दर आउटपुट से अधिक होती है, तो क्या समस्या उत्पन्न हो सकती है?", ["दोगुना योगदान", "निर्यात फैक्टरिंग", "पोर्टफोलियो निवेश", "उल्टा शुल्क संरचना"], 3, "इसे उल्टा शुल्क संरचना (Inverted Duty Structure) कहते हैं।"],
+      ["358", "(PIB / p. 73) 31 जनवरी 2026 तक कितने करोड़ ई-वे बिल उत्पन्न हुए थे?", ["188.80", "102.91", "723.84", "387.50"], 2, "31 जनवरी 2026 तक कुल ई-वे बिल 723.84 करोड़ तक पहुंचे।"],
+      ["359", "(PIB / p. 74) किस वस्तु ने 12% से घटकर 5% GST आकर्षित किया था (दस्तावेज़ के प्रश्न के अनुसार)?", ["बूंद सिंचाई उपकरण", "ट्रैक्टर पार्ट्स", "अमोनिया", "नाइट्रिक एसिड"], 0, "ड्रिप सिंचाई उपकरण 12% से घटकर 5% GST में आए।"],
+      ["360", "(PIB / p. 75) वाणिज्यिक मालवाहक वाहनों पर संशोधित GST दर क्या है?", ["18%", "28%", "5%", "12%"], 0, "वाणिज्यिक मालवाहक वाहनों पर GST 28% से घटकर 18% हुआ।"],
+      ["361", "(PIB / p. 76) तैयार कपड़ों पर 5% GST की नई प्रति टुकड़ा मूल्य सीमा क्या है?", ["1,500 रुपये", "2,500 रुपये", "1,000 रुपये", "5,000 रुपये"], 1, "5% GST कपड़ों की सीमा 1,000 रुपये से बढ़कर 2,500 रुपये प्रति टुकड़ा हुई।"],
+      ["362", "(PIB / p. 77) मानव निर्मित फाइबर और यार्न पर पहले GST दरें क्या थीं?", ["18% और 12%", "18% और 28%", "12% और 18%", "28% और 18%"], 0, "मानव निर्मित फाइबर पर 18% और यार्न पर 12% GST था; दोनों अब 5% पर हैं।"],
+      ["363", "(PIB / p. 78) 98 करोड़ कामकाजी आयु के अनुमान के पीछे कौन सी आयु सीमा है?", ["18-40 वर्ष", "15-59 वर्ष", "15-49 वर्ष", "18-65 वर्ष"], 1, "कामकाजी आयु जनसंख्या 15-59 वर्ष के रूप में परिभाषित है।"],
+      ["364", "(PIB / p. 82) चार श्रम संहिता कब लागू हुईं?", ["1 अप्रैल 2022", "21 नवम्बर 2025", "1 जुलाई 2017", "22 सितंबर 2025"], 1, "चार श्रम संहिताएं 21 नवंबर 2025 को लागू हुईं।"],
+      ["365", "(PIB / p. 83) श्रमिकों में संशोधित अनुबंधित श्रम सीमा क्या है?", ["300", "20", "100", "50"], 3, "50 से कम अनुबंधित श्रमिकों वाले ठेकेदार लाइसेंसिंग से मुक्त हैं।"],
+      ["366", "(PIB / p. 84) 120 रुपये प्रति घंटे के सामान्य वेतन पर प्रति घंटे न्यूनतम ओवरटाइम वेतन क्या है?", ["180 रुपये", "240 रुपये", "120 रुपये", "360 रुपये"], 1, "ओवरटाइम सामान्य दर से कम से कम दोगुना (240 रुपये) होना चाहिए।"],
+      ["367", "(PIB / p. 85) कौन सा अधिकारी मार्गदर्शन को श्रम अनुपालन प्रवर्तन के साथ जोड़ता है?", ["वार्ताकार एजेंट", "ट्रेड यूनियन सचिव", "निरीक्षक-कम-सहायक", "न्यायाधिकरण का सदस्य"], 2, "इंस्पेक्टर-कम-फैसिलिटेटर (निरीक्षक-कम-सहायक) मॉडल।"],
+      ["368", "(PIB / p. 85) किस सदस्यता हिस्सेदारी से एक संघ को वार्ताकार मान्यता के लिए पात्र बनाया जाता है?", ["20%", "45%", "51%", "30%"], 2, "51% सदस्यता वाले संघ को मान्यता मिलती है।"],
+      ["369", "(PIB / p. 86) नियोक्ता के पुनः कौशल योगदान में कितने दिन का वेतन शामिल है?", ["45", "15", "30", "90"], 1, "15 दिनों का वेतन प्रति छंटनीग्रस्त श्रमिक पुनः कौशल कोष में जाता है।"],
+      ["370", "(PIB / p. 86) पर्यवेक्षी कर्मचारियों के लिए कौन सी मासिक सीमा लागू होती है?", ["50,000 रुपये", "18,000 रुपये", "10,000 रुपये", "24,000 रुपये"], 1, "औद्योगिक संबंध संहिता में 18,000 रुपये मासिक सीमा शामिल है।"],
+      ["371", "(PIB / p. 86) नियतकालिक रोजगार में मजदूरी और लाभों पर कौन सा सिद्धांत लागू होता है?", ["केवल अनुबंध की समाप्ति पर भुगतान करें", "स्वचालित वेतन कटौती", "लाभों से बहिष्करण", "समान नियमित श्रमिकों के साथ समानता"], 3, "निश्चित अवधि के रोजगार में समान नियमित श्रमिकों के साथ समानता लागू होती है।"],
+      ["372", "(PIB / p. 87) कौन सी सामूहिक कार्रवाई हड़ताल की विस्तारित परिभाषा के अंतर्गत आती है?", ["सामूहिक आकस्मिक छुट्टी", "स्वैच्छिक सेवानिवृत्ति", "दूरस्थ कार्य पर सहमति", "वार्षिक स्वास्थ्य जांच"], 0, "हड़ताल की परिभाषा में सामूहिक आकस्मिक अवकाश शामिल है।"],
+      ["373", "(PIB / p. 87) स्वैच्छिक विकल्प की परवाह किए बिना कवरेज अनिवार्य करने की कौन सी शर्त है?", ["दूरस्थ कार्य", "अंशकालिक रोजगार", "खतरनाक व्यवसाय", "कर्मचारियों का स्थानांतरण"], 2, "खतरनाक काम के लिए ESIC कवरेज अनिवार्य है।"],
+      ["374", "(PIB / p. 87) EPF जांच शुरू करने की समय सीमा क्या है?", ["5 वर्ष", "1 वर्ष", "2 वर्ष", "3 वर्ष"], 0, "EPF जांच पांच वर्षों के भीतर शुरू होनी चाहिए।"],
+      ["375", "(PIB / p. 88) कामगारों को भुगतान के हिस्से के रूप में एग्रीगेटर योगदान की अधिकतम सीमा क्या है?", ["10%", "2%", "5%", "1%"], 2, "एग्रीगेटर योगदान गिग और प्लेटफॉर्म श्रमिकों को भुगतान के 5% तक सीमित है।"]
+    ];
+
+    let state = SET6_DATA.map((item) => ({
+      num: item[0],
+      q: item[1],
+      options: item[2],
+      correctIdx: item[3],
+      exp: item[4],
+      picked: null,
+      isCorrect: null
+    }));
+
+    let currentFilter = "all";
+    const labels = ["(A)", "(B)", "(C)", "(D)"];
+    const container = document.getElementById("quizContainer");
+
+    function updateStats() {
+      const correct = state.filter(s => s.isCorrect === true).length;
+      const wrong = state.filter(s => s.isCorrect === false).length;
+      const done = correct + wrong;
+      const left = state.length - done;
+
+      document.getElementById("liveScore").textContent = `✅ ${correct} | ❌ ${wrong} | ${done}/${state.length}`;
+      document.getElementById("sCorrect").textContent = correct;
+      document.getElementById("sWrong").textContent = wrong;
+      document.getElementById("sLeft").textContent = left;
+
+      document.querySelector('[data-filter="all"]').textContent = `सभी (${state.length})`;
+      document.querySelector('[data-filter="correct"]').textContent = `✅ सही (${correct})`;
+      document.querySelector('[data-filter="wrong"]').textContent = `❌ गलत (${wrong})`;
+      document.querySelector('[data-filter="unanswered"]').textContent = `⏳ बाकी (${left})`;
+    }
+
+    function render() {
+      container.innerHTML = "";
+      state.forEach((item, idx) => {
+        if (currentFilter === "correct" && item.isCorrect !== true) return;
+        if (currentFilter === "wrong" && item.isCorrect !== false) return;
+        if (currentFilter === "unanswered" && item.picked !== null) return;
+
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const badgeClass = item.picked === null ? "" : (item.isCorrect ? "ok" : "bad");
+        const badgeText = item.picked === null ? "" : (item.isCorrect ? "सही ✅" : "गलत ❌");
+
+        const optsHtml = item.options.map((opt, oi) => {
+          let cls = "opt-btn";
+          if (item.picked !== null) {
+            if (oi === item.correctIdx) cls += " correct";
+            else if (oi === item.picked && oi !== item.correctIdx) cls += " wrong";
+          }
+          return `<button type="button" class="${cls}" ${item.picked !== null ? "disabled" : ""} onclick="pickAnswer(${idx}, ${oi})"><strong>${labels[oi]}</strong> ${opt}</button>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="q-head">
+            <div class="q-text">Q${item.num}. ${item.q}</div>
+            <span class="status-badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="opts">${optsHtml}</div>
+          <div class="exp-box ${item.picked !== null ? "show" : ""}">
+            <strong>व्याख्या (Explanation):</strong> ${item.exp}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    window.pickAnswer = function (qIdx, optIdx) {
+      const item = state[qIdx];
+      if (item.picked !== null) return;
+      item.picked = optIdx;
+      item.isCorrect = (optIdx === item.correctIdx);
+      render();
+    };
+
+    window.applyFilter = function (f) {
+      currentFilter = f;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === f));
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.resetQuiz = function () {
+      state.forEach(s => { s.picked = null; s.isCorrect = null; });
+      applyFilter("all");
+    };
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+    });
+
+    render();
+  </script>
+</body>
+</html>
