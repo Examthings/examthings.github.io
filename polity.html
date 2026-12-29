@@ -103,23 +103,23 @@
       ["08", "भाग 6 (राज्य)", "08_State.pdf"],
       ["09", "स्थानीय स्वशासन", "09_Local_Self_Government.pdf"],
       ["10", "भाग 18 (आपातकाल और राष्ट्रपति शासन)", "10_Emergency.pdf"],
-      ["11", "भाग 11 एवं भाग 12 (केंद्र–राज्य संबंध)", null],
-      ["12", "भाग 8 (केंद्र शासित प्रदेश)", null],
-      ["13", "विशेष राज्य", null],
-      ["14", "भाषा संबंधी उपबंध", null],
-      ["15", "सरकार की प्रणाली", null],
-      ["16", "राजनीतिक दल", null],
-      ["17", "भारतीय संविधान की 12 अनुसूचियाँ", null],
-      ["18", "भारत का वरीयता क्रम", null],
-      ["19", "संविधान संशोधन", null],
-      ["20", "संस्थाएँ", null],
-      ["21", "भारत का संवैधानिक विकास", null],
-      ["22", "लोकपाल और लोकायुक्त", null]
+      ["11", "भाग 11 एवं भाग 12 (केंद्र–राज्य संबंध)", "11_Centre_State_Relations.pdf"],
+      ["12", "भाग 8 (केंद्र शासित प्रदेश)", "12_Union_Territories.pdf"],
+      ["13", "विशेष राज्य", "13_Special_State_Provisions.pdf"],
+      ["14", "भाषा संबंधी उपबंध", "14_Language_Provisions.pdf"],
+      ["15", "सरकार की प्रणाली", "15_System_of_Government.pdf"],
+      ["16", "राजनीतिक दल", "16_Political_Parties.pdf"],
+      ["17", "भारतीय संविधान की 12 अनुसूचियाँ", "17_Schedules.pdf"],
+      ["18", "भारत का वरीयता क्रम", "18_Warrant_of_Precedence.pdf"],
+      ["19", "संविधान संशोधन", "19_Constitutional_Amendment.pdf"],
+      ["20", "संस्थाएँ", "20_Bodies.pdf"],
+      ["21", "भारत का संवैधानिक विकास", "21_Constitutional_Development.pdf"],
+      ["22", "लोकपाल और लोकायुक्त", "22_Lokpal_Lokayukta.pdf"]
     ];
 
     const container = document.getElementById("chapterList");
     CHAPTERS.forEach(([num, title, file]) => {
-      if (!file) return; // बिना PDF वाले अध्याय अस्थायी रूप से छिपाए गए हैं
+      if (!file) return;
       const row = document.createElement("div");
       row.className = "chapter-row";
       row.innerHTML = `
