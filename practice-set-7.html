@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Set 7 — PIB Current Affairs (Q376–Q450) | ExamThings</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #146c43;
+      --primary-dark: #0f5132;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-bd: #86efac;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --bad-bd: #fca5a5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 80px;
+    }
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .nav-btn.outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .score-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 16px 12px; }
+    .hero {
+      background: linear-gradient(135deg, #0f5132, #146c43 60%, #0f766e);
+      color: #fff;
+      padding: 20px 18px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 20px; margin-bottom: 4px; }
+    .hero p { font-size: 13.5px; opacity: 0.94; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .filter-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-text { font-size: 15px; font-weight: 700; color: #0f172a; white-space: pre-line; }
+    .status-badge {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: none;
+    }
+    .status-badge.ok { display: inline-block; background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-bd); }
+    .status-badge.bad { display: inline-block; background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-bd); }
+    .opts { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #ecfdf5; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+    .exp-box {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      font-size: 13.8px;
+      color: #1e3a8a;
+      white-space: pre-line;
+    }
+    .exp-box.show { display: block; }
+    .summary-card {
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+    }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; }
+    .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .action-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .btn-primary {
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-secondary {
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="practice-set.html" class="nav-btn outline">← Practice Sets</a>
+    <div class="score-pill" id="liveScore">✅ 0 | ❌ 0 | 0/75</div>
+    <a href="index.html" class="nav-btn">Home</a>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <h1>📝 Practice Set 7 — PIB Current Affairs (Q376–Q450)</h1>
+      <p>श्रम संहिताएँ, स्वास्थ्य व आयुष्मान भारत, जैव-अर्थव्यवस्था, महिला व बाल कल्याण और SHG से जुड़े 75 MCQs। ऑप्शन पर टैप करें → तुरंत सही/गलत और व्याख्या देखें।</p>
+    </div>
+
+    <div class="controls" id="filterBar">
+      <button type="button" class="filter-btn active" data-filter="all">सभी (75)</button>
+      <button type="button" class="filter-btn" data-filter="correct">✅ सही (0)</button>
+      <button type="button" class="filter-btn" data-filter="wrong">❌ गलत (0)</button>
+      <button type="button" class="filter-btn" data-filter="unanswered">⏳ बाकी (75)</button>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="summary-card" id="summaryCard">
+      <h2>📊 फाइनल रिज़ल्ट &amp; रिव्यू</h2>
+      <div class="summary-stats">
+        <div class="stat-box"><div class="stat-num" style="color:#15803d" id="sCorrect">0</div><div class="stat-lbl">सही (Correct)</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#b91c1c" id="sWrong">0</div><div class="stat-lbl">गलत (Wrong)</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#0f172a" id="sLeft">75</div><div class="stat-lbl">बाकी (Left)</div></div>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn-primary" onclick="applyFilter('wrong')">❌ गलत प्रश्न रिव्यू करें</button>
+        <button type="button" class="btn-secondary" onclick="applyFilter('correct')">✅ सही प्रश्न देखें</button>
+        <button type="button" class="btn-secondary" onclick="resetQuiz()">🔄 फिर से शुरू करें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SET7_DATA = [
+      ["376", "(PIB / p. 88) निर्धारित अवधि के कर्मचारी के लिए पात्रता अवधि क्या है?", ["2 वर्ष", "5 वर्ष", "1 वर्ष", "3 वर्ष"], 2, "एक निश्चित अवधि के कर्मचारी पांच के बजाय निरंतर सेवा के एक वर्ष के बाद भत्ते के लिए पात्र हो जाता है।"],
+      ["377", "(PIB / p. 88) समान वेतन परिभाषा में मूल वेतन और महंगाई भत्ता के साथ कौन सा घटक होता है?", ["वार्षिक यात्रा प्रतिपूर्ति", "निर्यात अनुदान", "रोजगारदाता ऋण", "प्रतिधारण भत्ता (Retaining allowance)"], 3, "समान वेतन परिभाषा में मूल वेतन, महंगाई भत्ता और प्रतिधारण भत्ता शामिल है।"],
+      ["378", "(PIB / p. 88) सामाजिक सुरक्षा अनुपालन के लिए कानूनी कार्रवाई से पहले कौन सी अधिसूचना अवधि निर्धारित की जाती है?", ["30 दिन", "45 दिन", "90 दिन", "14 दिन"], 0, "सामाजिक सुरक्षा अनुपालन प्रावधान के तहत कानूनी कार्रवाई से पहले नियोक्ताओं को 30 दिन की सूचना प्राप्त करनी होगी।"],
+      ["379", "(PIB / p. 89) कितने कर्मचारी एकीकृत पंजीकरण सीमा को सक्रिय करते हैं?", ["50", "10", "20", "100"], 1, "कार्य सुरक्षा संहिता में छह पंजीकरणों की जगह दस कर्मचारियों की सीमा पर एक इलेक्ट्रॉनिक पंजीकरण है।"],
+      ["380", "(PIB / p. 90) प्रवासी घर यात्रा भत्ता कितनी बार दिया जाता है?", ["2 वर्ष में एक बार", "12 महीने में एक बार", "3 महीने में एक बार", "हर महीने"], 1, "अंतरराज्यीय प्रवासी श्रमिकों को वार्षिक (12 महीने में एक बार) घर यात्रा भत्ता और पोर्टेबल लाभ प्राप्त होते हैं।"],
+      ["381", "(PIB / p. 90) रात की शिफ्ट में काम करने वाली महिलाओं के लिए क्या शर्तें लागू होती हैं?", ["केवल संघ की सदस्यता", "सहमति और सुरक्षा उपाय", "केवल सहमति", "केवल सुरक्षा उपाय"], 1, "महिलाओं को सहमति और सुरक्षा उपायों के साथ सुबह 6 बजे से पहले या शाम 7 बजे के बाद काम करने की अनुमति है।"],
+      ["382", "(PIB / p. 90) दंड का न्यूनतम हिस्सा क्या है जिसे अदालत पीड़ितों के लिए मुआवजा प्रदान कर सकती है?", ["25%", "15%", "10%", "50%"], 3, "अदालतें क्षतिग्रस्त श्रमिकों या उत्तराधिकारियों को कम से कम आधा (50%) जुर्माना भेज सकती हैं।"],
+      ["383", "(PIB / p. 90) सुरक्षा समिति के लिए श्रमिकों की सीमा क्या है?", ["100", "300", "50", "500"], 3, "सुरक्षा समितियों में 500 श्रमिकों की आवश्यकता होती है।"],
+      ["384", "(PIB / p. 90) अखिल भारतीय ठेकेदार लाइसेंस की वैधता क्या है?", ["2 वर्ष", "5 वर्ष", "10 वर्ष", "1 वर्ष"], 1, "ठेकेदार पांच साल का अखिल भारतीय लाइसेंस प्राप्त कर सकते हैं।"],
+      ["385", "(PIB / p. 91) किस युग्म में बिजली के साथ और बिना संशोधित फैक्ट्री सीमाएं दी जाती हैं?", ["10 और 20", "40 और 20", "20 और 50", "20 और 40"], 3, "जहां बिजली का उपयोग किया जाता है वहां 20 और जहां बिजली का उपयोग नहीं किया जाता है वहां 40 श्रमिकों तक फैक्ट्री सीमा है।"],
+      ["386", "(PIB / p. 91) 20,000 रुपये की अधिकतम राशि के साथ केवल जुर्माना अपराध के लिए, 50% की राशि क्या है?", ["20,000 रुपये", "5,000 रुपये", "15,000 रुपये", "10,000 रुपये"], 3, "केवल जुर्माना वाले पहले अपराधों को अधिकतम जुर्माने के आधे (10,000 रुपये) से बढ़ाया जा सकता है।"],
+      ["387", "(PIB / p. 91) किस निकाय ने अधिक मजबूत और समावेशी सामाजिक सुरक्षा प्रणालियों पर प्रकाश डाला?", ["विश्व सीमा शुल्क संगठन", "अंतर्राष्ट्रीय सामाजिक सुरक्षा संघ", "अंतर्राष्ट्रीय सौर गठबंधन", "यूरोपीय अंतरिक्ष एजेंसी (ESA)"], 1, "भारत के श्रम संहिता के प्रति अंतर्राष्ट्रीय प्रतिक्रियाओं में ILO, ISSA और IMF शामिल हैं।"],
+      ["388", "(PIB / p. 92) किस संस्थान ने श्रम संहिता के कार्यान्वयन की धारणाओं की जांच की?", ["V. वी. गिरी राष्ट्रीय श्रम संस्थान", "भारतीय रचनात्मक प्रौद्योगिकी संस्थान", "NIPER", "NIEPA"], 0, "V.V. गिरी राष्ट्रीय श्रम संस्थान ने श्रमिकों और नियोक्ताओं के बीच श्रम संहिता की धारणा का अध्ययन किया।"],
+      ["389", "(PIB / p. 97) PM-JAY को कब लॉन्च किया गया था?", ["28 फरवरी 2026", "23 सितंबर 2018", "1 जुलाई 2017", "10 अक्टूबर 2022"], 1, "PM-JAY 23 सितंबर 2018 से शुरू हुआ।"],
+      ["390", "(PIB / p. 98) 2026-27 में PM-JAY का बजट अनुमान कितने करोड़ रुपये था?", ["10,500", "9,500", "9,000", "7,210"], 1, "बजट 2026-27 में PM-JAY को 500 करोड़ रुपये बढ़ाकर 9,500 करोड़ रुपये कर दिया गया।"],
+      ["391", "(PIB / p. 98) इन अस्पताल में भर्ती होने वालों में कौन सी विशेषता सबसे अधिक थी?", ["मेडिकल ऑन्कोलॉजी", "सामान्य चिकित्सा", "आंखों की दृष्टि", "सामान्य सर्जरी"], 1, "PIB चार्ट में अधिकृत PM-JAY प्रवेश का सबसे बड़ा खंड सामान्य चिकित्सा का था।"],
+      ["392", "(PIB / p. 99) प्राथमिक निवारक देखभाल में कौन सी गतिविधि शामिल है?", ["रक्तचाप की जांच", "तृतीयक अस्पताल की सर्जरी", "रुग्णालय की सर्जरी", "ICU में प्रवेश"], 0, "आयुष्मान आरोग्य मंदिर प्राथमिक देखभाल और रोकथाम स्क्रीनिंग (जैसे रक्तचाप की जांच) प्रदान करते हैं।"],
+      ["393", "(PIB / p. 100) 27 फरवरी 2026 तक कितने आरोग्य मंदिर काम कर रहे थे?", ["30,817", "1,84,235", "1,46,572", "24,327"], 1, "भारत में 27 फरवरी 2026 तक 1,84,235 आयुष्मान आरोग्य मंदिर थे।"],
+      ["394", "(PIB / p. 100) किस स्क्रीनिंग ने दूसरे को 2.7 मिलियन से अधिक किया?", ["मधुमेह", "दोनों बराबर थे", "कोई भी नहीं किया गया था", "उच्च रक्तचाप"], 3, "आरोग्य मंदिरों में 401.3 मिलियन उच्च रक्तचाप और 398.6 मिलियन मधुमेह स्क्रीनिंग हुई।"],
+      ["395", "(PIB / p. 101) कितने एकीकृत सार्वजनिक स्वास्थ्य प्रयोगशालाओं की योजना बनाई गई थी?", ["2,151", "1,134", "744", "622"], 2, "PM-ABHIM में 2,151 ब्लॉक यूनिट्स, 744 एकीकृत प्रयोगशालाएं और 622 क्रिटिकल केयर यूनिट्स शामिल हैं।"],
+      ["396", "(PIB / p. 101) 2025 में कितने परीक्षण प्रयोगशालाओं को दर्ज किया गया था?", ["14", "744", "3,400", "2,151"], 2, "मार्च 2020 में 14 से बढ़कर 2025 में 3,400 परीक्षण प्रयोगशालाएं दर्ज हैं।"],
+      ["397", "(PIB / p. 102) किस डिजिटल स्वास्थ्य पहचानकर्ता ने 863 मिलियन खातों को पार किया?", ["ASHA", "PM-JAY", "कोविन", "ABHA"], 3, "27 फरवरी 2026 तक 863 मिलियन से अधिक ABHA खाते बनाए गए थे।"],
+      ["398", "(PIB / pp. 103, 104) राष्ट्रीय स्वास्थ्य मिशन में कौन से दो मिशन शामिल हैं?", ["आयुष और डिजिटल स्वास्थ्य", "ग्रामीण और शहरी स्वास्थ्य", "स्वास्थ्य बीमा और पेंशन", "पोषण और स्वच्छता"], 1, "राष्ट्रीय स्वास्थ्य मिशन में ग्रामीण और शहरी स्वास्थ्य मिशन शामिल हैं।"],
+      ["399", "(PIB / p. 104) OPV और IPV दोनों किस संक्रमण को लक्षित करते हैं?", ["क्षयरोग", "पोलियो", "रोटावायरस रोग", "खसरा"], 1, "OPV और IPV दोनों पोलियो टीकाकरण से जुड़े हैं।"],
+      ["400", "(PIB / p. 104) कौन सा संक्षिप्त नाम pneumococcal conjugate vaccine से संबंधित है?", ["PCV", "IPV", "OPV", "RVV"], 0, "PCV यानी Pneumococcal Conjugate Vaccine।"],
+      ["401", "(PIB / p. 105) 28 फरवरी 2026 को एक ही खुराक वाले गार्डासिल-4 अभियान के प्रक्षेपण के समय किस आयु वर्ग को लक्षित किया गया था?", ["18 वर्ष की लड़कियां", "10 साल की लड़कियां", "16 वर्षीय लड़कियां", "14 वर्ष की लड़कियां"], 3, "14 वर्ष की लड़कियों के लिए 28 फरवरी 2026 को राष्ट्रीय HPV अभियान शुरू हुआ।"],
+      ["402", "(PIB / p. 106) कौन सा मिशन नियमित टीकाकरण में अंतराल को लक्षित करता है?", ["मिशन इंद्रधनुष", "मिशन शक्ति", "PM-ABHIM", "मिशन वात्सल्य"], 0, "मिशन इंद्रधनुष नियमित टीकाकरण से छूटे बच्चों व गर्भवती महिलाओं तक पहुंचता है।"],
+      ["403", "(PIB / p. 107) प्रमुख जनजातीय स्क्रीनिंग कार्यक्रम में किस विकार पर ध्यान केंद्रित किया गया था?", ["खसरा", "सिकल सेल एनीमिया", "क्षयरोग", "रूबेला"], 1, "सिकल सेल एनीमिया के लिए जनजातीय स्क्रीनिंग में 26.1 मिलियन से अधिक लोग शामिल थे।"],
+      ["404", "(PIB / p. 107) 1990 के बाद से किस सूचक में 83% की गिरावट दर्ज की गई है?", ["तंबाकू का उपयोग", "TB की घटना", "पांच वर्ष से कम उम्र की मृत्यु", "मातृ मृत्यु दर"], 3, "1990 के बाद से मातृ मृत्यु दर में 83% की गिरावट दर्ज की गई है।"],
+      ["405", "(PIB / p. 107) कौन सा उपकरण आवाज आधारित चिकित्सा दस्तावेज का समर्थन करता है?", ["मौसम GPT", "इंडियाAI कोष (IndiaAI Kosh)", "सुनो.AI (Sunoh.AI)", "ईका डॉक"], 2, "Sunoh.AI वॉयस इनपुट के माध्यम से नैदानिक प्रलेखन का समर्थन करता है।"],
+      ["406", "(PIB / p. 107) 97.98% टीकाकरण के आंकड़े से किस रोग जोड़ी को जोड़ा गया था?", ["पोलियो और क्षयरोग", "HPV और हेपेटाइटिस", "खसरा और रूबेला", "डिफ्थेरिया और टेटानस"], 2, "सघन मिशन इंद्रधनुष 5.0 ने 97.98% खसरा-रूबेला कवरेज दर्ज किया।"],
+      ["407", "(PIB / p. 108) किस कार्यक्रम में जन-औषधि केन्द्रों के माध्यम से जेनेरिक दवाएं दी जाती हैं?", ["UIP", "PMBJP", "PM-JAY", "ABDM"], 1, "PMBJP के तहत जन-औषधि केन्द्रों से सस्ती जेनेरिक दवाएं दी जाती हैं।"],
+      ["408", "(PIB / p. 108) वैश्विक जेनेरिक दवा आपूर्ति का कितना हिस्सा भारत से आता है?", ["70%", "55%", "20%", "90%"], 2, "भारत वैश्विक स्तर पर 20% जेनेरिक दवाओं की आपूर्ति करता है।"],
+      ["409", "(PIB / p. 108) किस रोग कार्यक्रम में क्षयरोग प्रतिकूल परिणाम पूर्वानुमान उपकरण प्रयोग किया जाता है?", ["पोलियो", "खसरा", "HPV टीकाकरण", "क्षयरोग"], 3, "क्षयरोग प्रतिकूल परिणाम पूर्वानुमान उपकरण TB कार्यक्रम से जुड़ा है।"],
+      ["410", "(PIB / p. 108) मधुमेह आंखों की बीमारी के लिए सामुदायिक स्क्रीनिंग का समर्थन कौन सा AI कार्यक्रम करता है?", ["सुनो.AI", "मौसम GPT", "मधुनेत्रै", "ईका डॉक"], 2, "मधुनेत्रै ने डायबिटिक रेटिनोपैथी स्क्रीनिंग के लिए रेटिनल फोटोग्राफों को ग्रेड किया।"],
+      ["411", "(PIB / p. 108) तीसरी देखभाल के लिए किफायती दवाओं और प्रत्यारोपणों में कौन सी पहल विशेषज्ञ है?", ["पोषण अभियान", "टेली मानस (MANAS)", "AMRIT", "मिशन इंद्रधनुष"], 2, "AMRIT पहल तृतीयक देखभाल के लिए दवाएं व प्रत्यारोपण उपलब्ध कराती है।"],
+      ["412", "(PIB / p. 109) 2030 के लिए जैव-अर्थव्यवस्था का अनुमान बिलियन डॉलर में क्या है?", ["500", "300", "100", "165.7"], 1, "2030 तक भारत की जैव-अर्थव्यवस्था का अनुमान 300 अरब डॉलर है।"],
+      ["413", "(PIB / p. 109) किस भारतीय वैक्सीन ने DNA प्लेटफॉर्म का इस्तेमाल किया?", ["कोविशील्ड", "कोवैक्सिन", "गार्डासिल-4", "ZyCoV-D"], 3, "ZyCoV-D पहला DNA-आधारित COVID-19 टीका है।"],
+      ["414", "(PIB / p. 109) कौन सा बजट पहल जैविक और जैव-समान पदार्थों को लक्षित करती है?", ["SAHI", "बायोफार्मा शक्ति (Biopharma SHAKTI)", "इंडियाAI मिशन", "PM-ABHIM"], 1, "बजट 2026-27 में Biopharma SHAKTI शुरू की गई।"],
+      ["415", "(PIB / p. 109) बायोफार्मा शक्ति के तहत कितने नए NIPER की योजना है?", ["7", "12", "3", "10"], 2, "Biopharma SHAKTI में तीन नए NIPER और सात मौजूदा NIPER के उन्नयन की योजना है।"],
+      ["416", "(PIB / p. 109) दवाओं के विनियामक कार्य के लिए कौन सा संगठन जिम्मेदार है?", ["CDSCO", "AICTE", "NIPER", "BIRAC"], 0, "CDSCO दवाओं के विनियामक कार्य के लिए जिम्मेदार है।"],
+      ["417", "(PIB / p. 110) पूर्वोत्तर के पहले AIIMS की मेजबानी किस राज्य ने की थी?", ["मेघालय", "त्रिपुरा", "मणिपुर", "असम"], 3, "असम ने पूर्वोत्तर में पहला AIIMS प्राप्त किया।"],
+      ["418", "(PIB / p. 110) किस श्रेणी में उच्चतम प्रतिशत वृद्धि दर्ज की गई?", ["वृद्धि नहीं हुई", "स्नातकोत्तर चिकित्सा सीटें", "MBBS सीटें", "दोनों समान रूप से बढ़े"], 1, "स्नातकोत्तर चिकित्सा सीटें 138% बढ़ीं (MBBS सीटें 130%)।"],
+      ["419", "(PIB / p. 114) किस मिशन में विशेष रूप से बाल संरक्षण और कल्याण शामिल है?", ["मिशन शक्ति", "पोषण 2.0", "मिशन वात्सल्य", "मिशन इंद्रधनुष"], 2, "मिशन वात्सल्य बच्चों की सुरक्षा व कल्याण से संबंधित है।"],
+      ["420", "(PIB / p. 115) आंगनवाड़ी में किस आयु वर्ग को पूर्वस्कूली शिक्षा मिलती है?", ["10-14 वर्ष", "3-6 वर्ष", "14-18 वर्ष", "6-10 वर्ष"], 1, "खेल आधारित पूर्वस्कूली शिक्षा 3 से 6 वर्ष की आयु को कवर करती है।"],
+      ["421", "(PIB / p. 116) कौन सा डिजिटल टूल आंगनवाड़ी सेवा वितरण को ट्रैक करता है?", ["SHe-Box", "CARINGS", "पोषण ट्रैकर", "UMANG"], 2, "पोषण ट्रैकर आंगनवाड़ी सेवाओं की निगरानी करता है।"],
+      ["422", "(PIB / p. 116) पोषण वाटिका क्या है?", ["एक छात्रावास स्कूल", "शिकायत पोर्टल", "एक टीकाकरण केंद्र", "पोषण उद्यान"], 3, "पोषण वाटिका आंगनवाड़ी पोषण उद्यान है।"],
+      ["423", "(PIB / p. 117) आंगनवाड़ी में किस पहल में पूर्वस्कूली शिक्षा और पोषण को मिलाया गया है?", ["NAVYA", "प्रधानमंत्री पोषण (POSHAN)", "विद्या ज्योति", "पोषण भी पढ़ाई भी"], 3, "पोषण भी पढ़ाई भी प्रारंभिक शिक्षा को पोषण के साथ एकीकृत करता है।"],
+      ["424", "(PIB / p. 117) आंगनवाड़ी में प्रारंभिक बचपन की शिक्षा से कौन से पाठ्यक्रम जुड़े हैं?", ["उमांग और उद्यम", "दीक्षा (DIKSHA) और स्वयं", "आधारशिला और नवचेतना", "NAVYA और Pragati"], 2, "यह आधारशिला और नवचेतना का उपयोग करता है।"],
+      ["425", "(PIB / p. 118) PMMVY 2.0 कब प्रभावी हुआ?", ["1 जुलाई 2017", "1 अप्रैल 2022", "1 अप्रैल 2024", "1 मार्च 2021"], 1, "PMMVY 2.0 मिशन शक्ति के तहत 1 अप्रैल 2022 से प्रभावी हुआ।"],
+      ["426", "(PIB / p. 119) मातृ मृत्यु दर में कितने अंक की गिरावट आई?", ["37", "28", "48", "17"], 0, "MMR 130 से घटकर 93 (37 अंक की गिरावट) हुई।"],
+      ["427", "(PIB / p. 119) 2023 में पांच वर्ष से कम उम्र के बच्चों और नवजात शिशु मृत्यु दर के संबंधित आंकड़े क्या थे?", ["28 और 17", "17 और 28", "48 और 28", "28 और 48"], 0, "U5MR 28 और NMR 17 रही।"],
+      ["428", "(PIB / p. 120) FY25 में जन्म पर प्रति 1,000 लड़कों में कितनी लड़कियां दर्ज की गई थीं?", ["900", "929", "950", "918"], 1, "जन्म के समय लिंगानुपात FY15 के 918 से बढ़कर FY25 में 929 हुआ।"],
+      ["429", "(PIB / p. 120) माध्यमिक स्तर पर लड़कियों के सकल नामांकन अनुपात में प्रतिशत अंक वृद्धि क्या थी?", ["5.51", "3.41", "4.69", "6.20"], 2, "75.51% से बढ़कर 80.2% (4.69 अंक)।"],
+      ["430", "(PIB / p. 121) किस सुविधा में KGBVs की अधिक योजना बनाई गई संख्या थी?", ["कोई भी सुविधा नहीं", "ICT प्रयोगशालाएं", "स्मार्ट कक्षाएं", "समान संख्याएँ"], 2, "3,564 ICT प्रयोगशालाओं के मुकाबले 3,655 स्मार्ट कक्षाएं।"],
+      ["431", "(PIB / p. 121) किस संस्थान ने KGBV गार्ड/वार्डन प्रशिक्षण पुस्तिका विकसित की?", ["ICMR", "NIEPA", "NITI आयोग", "NIPER"], 1, "NIEPA ने KGBV वार्डन मैनुअल विकसित किया।"],
+      ["432", "(PIB / p. 121) फरवरी 2026 तक कितने अतिरिक्त KGBV काम कर रहे थे?", ["420", "230", "520", "320"], 3, "4,996 से बढ़कर 5,316 (+320 KGBV)।"],
+      ["433", "(PIB / p. 121) महिला उच्च शिक्षा GER में प्रतिशत अंक वृद्धि क्या थी?", ["8.3", "9.3", "6.3", "7.3"], 3, "22.9% से बढ़कर 30.2% (+7.3 अंक)।"],
+      ["434", "(PIB / p. 122) किस श्रेणी में नामांकन दोगुना से अधिक हो गया है?", ["महिला स्नातकोत्तर छात्र", "कोई भी श्रेणी नहीं", "महिला पीएचडी छात्र", "दोनों श्रेणियाँ"], 2, "महिला PhD नामांकन 135.6% बढ़ा।"],
+      ["435", "(PIB / p. 122) महिलाओं के लिए कितने स्नातकोत्तर छात्रवृत्ति स्लॉट आरक्षित हैं?", ["1,000", "5,000", "7,000", "3,000"], 3, "10,000 स्लॉट में से 30% (3,000) महिलाओं के लिए आरक्षित हैं।"],
+      ["436", "(PIB / p. 122) कॉलेज और विश्वविद्यालय की छात्रवृत्ति के तहत लड़कियों के लिए किस अनुपात को आरक्षित किया गया है?", ["25%", "30%", "50%", "75%"], 2, "केंद्रीय क्षेत्र छात्रवृत्ति का 50% लड़कियों के लिए है।"],
+      ["437", "(PIB / p. 122) डिप्लोमा पाठ्यक्रमों के लिए कितने वार्षिक प्रगति छात्रवृत्ति आरक्षित हैं?", ["2,500", "10,000", "3,000", "5,000"], 3, "10,000 में से 5,000 डिप्लोमा व 5,000 डिग्री के लिए।"],
+      ["438", "(PIB / p. 123) स्कूली छात्राओं को STEM करियर बनाने के लिए कौन सा कार्यक्रम प्रोत्साहित करता है?", ["SHe-Mart", "NAVYA", "विज्ञान ज्योति", "पालना"], 2, "DST का विज्ञान ज्योति कार्यक्रम कक्षा IX-XII की छात्राओं के लिए है।"],
+      ["439", "(PIB / p. 123) NAVYA के लिए न्यूनतम योग्यता क्या है?", ["स्नातक", "कक्षा 12", "कक्षा 10", "कक्षा 8"], 2, "NAVYA के लिए न्यूनतम योग्यता कक्षा 10 है।"],
+      ["440", "(PIB / p. 123) IIT और NIT में महिला प्रतिनिधित्व को किस उपाय से बढ़ाया गया?", ["विज्ञान पाठ्यक्रमों को हटाना", "छात्रवृत्ति वापस लेना", "महिलाओं के लिए अतिरिक्त सीटें", "केवल छात्रावास शुल्क"], 2, "महिलाओं के लिए अतिरिक्त सीटों (Supernumerary seats) से भागीदारी बढ़ी।"],
+      ["441", "(PIB / p. 124) मिशन शक्ति का कौन सा घटक सुरक्षा पर ध्यान केंद्रित करता है?", ["संबल", "समर्थ्या", "पालना", "SANKALP"], 0, "संबल सुरक्षा और समर्थ्या सशक्तिकरण पर केंद्रित है।"],
+      ["442", "(PIB / p. 125) कार्यरत महिलाओं के लिए कौन सी सुविधा छात्रावास प्रदान करती है?", ["पालना", "नारी अदालत", "सखी निवास", "शक्ति सदन"], 2, "सखी निवास कामकाजी महिलाओं को आवास देता है।"],
+      ["443", "(PIB / p. 125) कार्यरत माताओं के लिए किस कार्यक्रम का समर्थन किया जाता है?", ["पालना", "SANKALP", "SHe-Box", "सखी निवास"], 0, "पालना 6 माह से 6 वर्ष तक डे-केयर देता है।"],
+      ["444", "(PIB / p. 125) अनौपचारिक सामुदायिक मध्यस्थता के माध्यम से विवादों का समाधान किस तंत्र द्वारा किया जाता है?", ["नारी अदालत", "SANKALP", "पालना", "सखी निवास"], 0, "नारी अदालत सामुदायिक मध्यस्थता से विवाद सुलझाती है।"],
+      ["445", "(PIB / p. 126) मिशन वात्सल्य के साथ कौन सा गोद लेने का मंच एकीकृत है?", ["CARINGS", "DIKSHA", "SHe-Box", "पोषण ट्रैकर"], 0, "CARINGS गोद लेने की सेवाओं के लिए एकीकृत है।"],
+      ["446", "(PIB / p. 126) बाल हेल्पलाइन से किस आपातकालीन प्रतिक्रिया संख्या को जोड़ा गया है?", ["112", "181", "108", "101"], 0, "बाल हेल्पलाइन ERSS-112 से जुड़ी है।"],
+      ["447", "(PIB / p. 130) सुकन्या समृद्धि के लिए न्यूनतम वार्षिक जमा राशि क्या है?", ["250 रुपये", "50 रुपये", "500 रुपये", "1,000 रुपये"], 0, "न्यूनतम वार्षिक जमा 250 रुपये है।"],
+      ["448", "(PIB / p. 131) दिसंबर 2025 तक लड़कियों के लिए किस बचत योजना ने जमा राशि में 3.33 लाख करोड़ रुपये को पार किया?", ["प्रधानमंत्री स्वानिधि", "स्टैंड-अप इंडिया", "प्रधानमंत्री मुद्रा (MUDRA)", "सुकन्या समृद्धि"], 3, "सुकन्या समृद्धि की जमा राशि दिसंबर 2025 तक 3.33 लाख करोड़ रुपये से अधिक हुई।"],
+      ["449", "(PIB / p. 132) किस ग्रामीण मिशन ने 90 लाख से अधिक महिलाओं के SHG का आयोजन किया?", ["PM-KISAN", "PMJDY", "DAY-NRLM", "प्रधानमंत्री स्वानिधि"], 2, "DAY-NRLM ने 90.90 लाख से अधिक SHGs संगठित किए।"],
+      ["450", "(PIB / p. 132) फरवरी 2026 तक कितने बैंक सखी दर्ज किए गए थे?", ["67,930", "41,645", "25,689", "50,548"], 3, "DAY-NRLM ने फरवरी 2026 तक 50,548 बैंक सखी दर्ज किए।"]
+    ];
+
+    let state = SET7_DATA.map((item) => ({
+      num: item[0],
+      q: item[1],
+      options: item[2],
+      correctIdx: item[3],
+      exp: item[4],
+      picked: null,
+      isCorrect: null
+    }));
+
+    let currentFilter = "all";
+    const labels = ["(A)", "(B)", "(C)", "(D)"];
+    const container = document.getElementById("quizContainer");
+
+    function updateStats() {
+      const correct = state.filter(s => s.isCorrect === true).length;
+      const wrong = state.filter(s => s.isCorrect === false).length;
+      const done = correct + wrong;
+      const left = state.length - done;
+
+      document.getElementById("liveScore").textContent = `✅ ${correct} | ❌ ${wrong} | ${done}/${state.length}`;
+      document.getElementById("sCorrect").textContent = correct;
+      document.getElementById("sWrong").textContent = wrong;
+      document.getElementById("sLeft").textContent = left;
+
+      document.querySelector('[data-filter="all"]').textContent = `सभी (${state.length})`;
+      document.querySelector('[data-filter="correct"]').textContent = `✅ सही (${correct})`;
+      document.querySelector('[data-filter="wrong"]').textContent = `❌ गलत (${wrong})`;
+      document.querySelector('[data-filter="unanswered"]').textContent = `⏳ बाकी (${left})`;
+    }
+
+    function render() {
+      container.innerHTML = "";
+      state.forEach((item, idx) => {
+        if (currentFilter === "correct" && item.isCorrect !== true) return;
+        if (currentFilter === "wrong" && item.isCorrect !== false) return;
+        if (currentFilter === "unanswered" && item.picked !== null) return;
+
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const badgeClass = item.picked === null ? "" : (item.isCorrect ? "ok" : "bad");
+        const badgeText = item.picked === null ? "" : (item.isCorrect ? "सही ✅" : "गलत ❌");
+
+        const optsHtml = item.options.map((opt, oi) => {
+          let cls = "opt-btn";
+          if (item.picked !== null) {
+            if (oi === item.correctIdx) cls += " correct";
+            else if (oi === item.picked && oi !== item.correctIdx) cls += " wrong";
+          }
+          return `<button type="button" class="${cls}" ${item.picked !== null ? "disabled" : ""} onclick="pickAnswer(${idx}, ${oi})"><strong>${labels[oi]}</strong> ${opt}</button>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="q-head">
+            <div class="q-text">Q${item.num}. ${item.q}</div>
+            <span class="status-badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="opts">${optsHtml}</div>
+          <div class="exp-box ${item.picked !== null ? "show" : ""}">
+            <strong>व्याख्या (Explanation):</strong> ${item.exp}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    window.pickAnswer = function (qIdx, optIdx) {
+      const item = state[qIdx];
+      if (item.picked !== null) return;
+      item.picked = optIdx;
+      item.isCorrect = (optIdx === item.correctIdx);
+      render();
+    };
+
+    window.applyFilter = function (f) {
+      currentFilter = f;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === f));
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.resetQuiz = function () {
+      state.forEach(s => { s.picked = null; s.isCorrect = null; });
+      applyFilter("all");
+    };
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+    });
+
+    render();
+  </script>
+</body>
+</html>
